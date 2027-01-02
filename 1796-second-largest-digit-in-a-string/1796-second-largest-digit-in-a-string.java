@@ -1,25 +1,26 @@
 
 class Solution {
     public int secondHighest(String s) {
-        int max1 = -1;
-        int max2 = -1;
+        int highest = -1;
+        int secondhighest = -1;
 
-        for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
+        for (char ch : s.toCharArray()) {
 
-            if (Character.isDigit(ch)) {
-                int digit = ch - '0';
+            if (ch >= 'a' && ch <= 'z') {
+                continue;
+            }
 
-                if (digit > max1) {
-                    max2 = max1;
-                    max1 = digit;
-                }
-                else if (digit < max1 && digit > max2) {
-                    max2 = digit;
-                }
+            int dig = ch - '0';
+
+            if (dig > highest) {
+                secondhighest = highest;
+                highest = dig;
+            }
+            else if (dig < highest && dig > secondhighest) {
+                secondhighest = dig;
             }
         }
 
-        return max2;
+        return secondhighest;
     }
 }
